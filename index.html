@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire UID AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(45deg, #ff7b00, #ff3d00);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.card {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+  animation: fadeIn 0.5s ease;
+}
+
+.loading {
+  margin-top: 15px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🔥 Free Fire UID AI</h1>
+
+  <input type="text" id="uid" placeholder="Enter UID">
+  <button onclick="searchUID()">Search Player</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+async function searchUID() {
+  let uid = document.getElementById("uid").value;
+  let resultDiv = document.getElementById("result");
+
+  if(uid === "") {
+    alert("Enter UID first!");
+    return;
+  }
+
+  resultDiv.innerHTML = `<div class="loading">🤖 AI is analyzing UID...</div>`;
+
+  try {
+    const response = await fetch(`https://free-ff-api-src-5plp.onrender.com/api/v1/account?region=IND&uid=${uid}`);
+    const data = await response.json();
+
+    if (data.basicInfo) {
+      resultDiv.innerHTML = `
+        <div class="card">
+          <h3>🎮 Player Info</h3>
+          <p><b>UID:</b> ${uid}</p>
+          <p><b>Name:</b> ${data.basicInfo.nickname}</p>
+          <p><b>Level:</b> ${data.basicInfo.level}</p>
+          <p><b>Region:</b> IND</p>
+        </div>
+      `;
+    } else {
+      resultDiv.innerHTML = `<div class="card">❌ Player not found!</div>`;
+    }
+
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="card">⚠️ API Error or Server Down</div>`;
+  }
+}
+</script>
+
+</body>
+</html>
